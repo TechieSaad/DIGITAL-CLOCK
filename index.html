@@ -1,0 +1,85 @@
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITAL CLOCK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="setInterval(digitalCLock,1000)">
+    
+    <h1>DIGITAL CLOCK</h1>
+
+   <div class="container">
+    <div>
+        <span>HH</span> :
+        <span>MM</span> :
+        <span>SS</span>
+    </div>
+    <div>
+        <span>DD</span> :
+        <span>MM</span> :
+        <span>YYYY</span>
+    </div>
+    <div>
+        <span>DAY</span>
+    </div>
+
+   </div>
+
+   <br><br><br>
+
+   <div class="container">
+    <div>
+        <span>time</span><br>
+        <span>date</span>
+    </div>
+   </div>
+
+    <script src="./digi.js"></script>
+</body>
+</html>
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="digitalCLock(); setInterval(digitalCLock, 1000)">
+
+    <main>
+        <h1>Digital clock</h1>
+
+        <section class="clock" aria-label="Current time and date">
+            <div class="meta">
+                <span id="day">Day</span>
+                <span id="date">DD Month YYYY</span>
+            </div>
+
+            <div class="time" role="timer">
+                <span id="hours">00</span><span class="colon">:</span><span id="minutes">00</span><span class="colon">:</span><span id="seconds">00</span>
+            </div>
+
+            <div class="controls">
+                <div class="period">
+                    <span id="am">AM</span>
+                    <span id="pm">PM</span>
+                </div>
+
+                <div class="format" role="group" aria-label="Time format">
+                    <button type="button" id="fmt12" aria-pressed="false">12h</button>
+                    <button type="button" id="fmt24" aria-pressed="true">24h</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./digi.js"></script>
+</body>
+</html>

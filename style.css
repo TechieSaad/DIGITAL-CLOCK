@@ -1,0 +1,203 @@
+/* *{
+    font-family: sans-serif;
+}
+
+.container{
+    border: solid 1px black;
+    width: 40%;
+    margin: auto;
+    text-align: center;
+    font-size: 40px;
+    padding: 1%;
+} */
+
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Instrument+Sans:wght@500;600&display=swap');
+
+:root {
+    --page: #1f2328;
+    --page-glow: #2c333b;
+    --bezel: #12161a;
+    --lcd-top: #cdd8ab;
+    --lcd-bottom: #b6c492;
+    --ink: #26301a;
+    --ink-soft: #46532f;
+    --muted: #8b949e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 24px;
+    font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(800px 480px at 50% 0%, var(--page-glow), transparent 65%),
+        var(--page);
+}
+
+main {
+    width: min(100%, 640px);
+}
+
+h1 {
+    margin-bottom: 22px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+}
+
+/* The LCD panel */
+.clock {
+    position: relative;
+    padding: 24px 32px 32px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--lcd-top), var(--lcd-bottom));
+    color: var(--ink);
+    box-shadow:
+        0 0 0 12px var(--bezel),
+        0 0 0 13px rgba(255, 255, 255, 0.1),
+        0 36px 70px rgba(0, 0, 0, 0.55),
+        inset 0 3px 14px rgba(38, 48, 26, 0.35);
+}
+
+/* Soft glare across the glass */
+.clock::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.28), transparent 38%);
+    pointer-events: none;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(38, 48, 26, 0.28);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.time {
+    margin-top: 18px;
+    text-align: center;
+    white-space: nowrap;
+    font-family: 'Doto', ui-monospace, 'Courier New', monospace;
+    font-size: clamp(36px, 12vw, 92px);
+    font-weight: 900;
+    font-variation-settings: "ROND" 100;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--ink);
+    /* Faint offset shadow, like the second layer of a real LCD */
+    text-shadow: 3px 3px 0 rgba(38, 48, 26, 0.14);
+}
+
+.clock.off .colon {
+    opacity: 0.12;
+}
+
+@media (max-width: 480px) {
+    .clock {
+        padding: 18px 18px 24px;
+        border-radius: 18px;
+        box-shadow:
+            0 0 0 9px var(--bezel),
+            0 0 0 10px rgba(255, 255, 255, 0.1),
+            0 28px 50px rgba(0, 0, 0, 0.55),
+            inset 0 3px 14px rgba(38, 48, 26, 0.35);
+    }
+
+    .meta {
+        font-size: 15px;
+    }
+}
+
+/* Keep the colons steady for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .clock.off .colon {
+        opacity: 1;
+    }
+}
+
+/* Format toggle and AM/PM indicator */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(38, 48, 26, 0.28);
+}
+
+.period {
+    display: flex;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    visibility: hidden;
+}
+
+.clock.is12 .period {
+    visibility: visible;
+}
+
+.period span {
+    opacity: 0.2;
+}
+
+.period span.on {
+    opacity: 1;
+}
+
+.format {
+    display: inline-flex;
+    border: 1px solid rgba(38, 48, 26, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.format button {
+    padding: 7px 16px;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.format button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--lcd-top);
+}
+
+.format button:not([aria-pressed="true"]):hover {
+    background: rgba(38, 48, 26, 0.12);
+}
+
+.format button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .format button {
+        transition: none;
+    }
+}
